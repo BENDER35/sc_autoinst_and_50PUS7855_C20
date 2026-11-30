@@ -1,0 +1,93 @@
+# Autoinstalador Android — Philips 50PUS7855/12 (`sc_autoinst_and_50PUS7855_C20`)
+
+Misma estructura que los autoinstaladores `sc_autoinst_*_C20`, aplicada a un
+**dispositivo Android concreto de la red local**: Philips 50PUS7855/12 (192.168.1.28).
+
+- **Tipo:** Android TV
+- **MAC:** `68:07:0a:60:a5:fe`
+- **Evidencia de detección:** mDNS mt5887.local + servicio _philipstv_rpc._tcp (6_50PUS7855/12) en el puerto 1925
+- **Perfil:** android-tv — Perfil Android TV: muchas apps de móvil no tienen versión para TV; el plan marca alternativas y requiere confirmación en pantalla.
+
+**Idiomas:** [Español](README.md) · [English](README_EN.md) · [Asturianu](README_AST.md)
+
+**Espejos:** [GitHub](https://github.com/BENDER35/sc_autoinst_and_50PUS7855_C20) · [GitLab](https://gitlab.com/BENDER_5000/sc_autoinst_and_50PUS7855_C20) · [Cómo funciona el espejo](docs/MIRROR.md)
+
+---
+
+## Qué hace
+
+1. **Inventario.** [`inventory/apps.json`](inventory/apps.json) traduce las
+   897 aplicaciones detectadas en el PC de origen a equivalentes Android.
+2. **Catálogo.** [`catalog/mapping.tsv`](catalog/mapping.tsv) contiene 138
+   reglas de equivalencia (`play`, `fdroid`, `termux`, `apk`, `search`, `none`).
+3. **Dispositivo.** [`inventory/dispositivo.json`](inventory/dispositivo.json)
+   guarda IP, MAC, tipo y evidencia del descubrimiento pasivo.
+4. **Plan seguro.** `scripts/auto_install_android.sh --plan` calcula espacio,
+   API mínima y tiendas disponibles **sin instalar ni abrir nada**.
+5. **Aplicación opcional.** `--apply` instala paquetes Termux y abre las fichas
+   de las apps de tienda para que confirmes manualmente.
+6. **Espejo y release.** GitHub ⇄ GitLab automático y release con ZIP.
+
+## Inicio rápido
+
+### En el PC (regenerar inventario)
+
+```bash
+python3 scripts/generar_inventario.py
+python3 tools/verify_catalog.py catalog/mapping.tsv
+```
+
+### En el dispositivo (Termux)
+
+```bash
+pkg install python git
+git clone https://github.com/BENDER35/sc_autoinst_and_50PUS7855_C20.git
+cd sc_autoinst_and_50PUS7855_C20
+bash scripts/auto_install_android.sh --plan
+cat inventory/plan.txt
+```
+
+Para aplicar (siempre con confirmación de las apps de tienda):
+
+```bash
+bash scripts/auto_install_android.sh --apply
+bash scripts/auto_install_android.sh --apply --yes
+bash scripts/auto_install_android.sh --verify
+```
+
+| Opción | Descripción |
+|---|---|
+| `--inventory ARCHIVO` | Inventario JSON de entrada. |
+| `--plan` | Modo seguro por defecto: solo informe. |
+| `--apply` | Instala paquetes Termux y abre fichas de tienda. |
+| `--verify` | Comprueba paquetes instalados. |
+| `--report ARCHIVO` | Ruta del informe. |
+| `--offline-dir DIR` | APKs locales. |
+| `--open-limit N` | Máximo de páginas abiertas (10 por defecto). |
+| `--min-free-mb N` | Margen libre (512 MB por defecto). |
+| `--target PATH` | Ruta cuyo filesystem se mide. |
+
+## Límites
+
+Android no permite instalar apps de usuario en silencio sin permisos de sistema.
+El script **nunca elude esa restricción**: abre las fichas y deja los enlaces en
+`inventory/plan.txt`. Los tamaños son estimaciones.
+
+## Estructura
+
+```text
+catalog/mapping.tsv              138 reglas Linux -> Android
+inventory/apps.json              897 apps mapeadas
+inventory/dispositivo.json       Philips 50PUS7855/12 (192.168.1.28)
+inventory/resumen.txt            Resumen legible
+inventory/plan.txt               Informe de ejemplo
+scripts/auto_install_android.sh  Planificar / aplicar / verificar
+scripts/generar_inventario.py    Regenerar inventario en Linux
+scripts/mirror-to-*.*            Espejo manual GitHub ⇄ GitLab
+tools/verify_catalog.py          Validación del catálogo
+docs/                            Guías ES/EN/AST y mirror
+```
+
+## Licencia
+
+MIT. Consulta [`LICENSE`](LICENSE).

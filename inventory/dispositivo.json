@@ -1,0 +1,15 @@
+{
+  "detectado": "2026-11-30T09:20:09+01:00",
+  "nombre": "Philips 50PUS7855/12",
+  "ip": "192.168.1.28",
+  "mac": "68:07:0a:60:a5:fe",
+  "tipo": "Android TV",
+  "perfil": "android-tv",
+  "evidencia": "mDNS mt5887.local + servicio _philipstv_rpc._tcp (6_50PUS7855/12) en el puerto 1925",
+  "tiendas": [
+    "Play Store",
+    "F-Droid (opcional)",
+    "Termux (opcional)"
+  ],
+  "metodo": "descubrimiento pasivo: mDNS/avahi-browse + ARP + sondeo TCP de banners"
+}

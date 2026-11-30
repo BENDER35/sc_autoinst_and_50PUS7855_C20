@@ -1,0 +1,44 @@
+# Guía didáctica — Autoinstalador Android de Philips 50PUS7855/12
+
+Proyeutu `sc_autoinst_and_50PUS7855_C20` pal dispositivu **Philips 50PUS7855/12** (192.168.1.28, Android TV).
+
+## 1. Objetivu
+
+Aprender a treslladar software d'un PC Linux a un dispositivu Android de forma
+segura, comprobando espaciu, API, arquiteutura y tiendes primero.
+
+## 2. Les pieces
+
+| Ficheru | Función |
+|---|---|
+| `scripts/generar_inventario.py` | Inventaria'l PC y traduz a Android. |
+| `catalog/mapping.tsv` | 138 regles d'equivalencia. |
+| `inventory/apps.json` | 897 aplicaciones mapeades. |
+| `inventory/dispositivo.json` | Datos de rede (68:07:0a:60:a5:fe). |
+| `scripts/auto_install_android.sh` | Plan, aplicación y verificación. |
+| `tools/verify_catalog.py` | Valida'l catálogu ensin instalar. |
+
+## 3. Primer contautu
+
+```bash
+python3 tools/verify_catalog.py catalog/mapping.tsv
+bash scripts/auto_install_android.sh --plan --report /tmp/plan.txt
+```
+
+`--plan` nun instala nada.
+
+## 4. Nel dispositivu
+
+```bash
+pkg install python git
+git clone https://github.com/BENDER35/sc_autoinst_and_50PUS7855_C20.git
+cd sc_autoinst_and_50PUS7855_C20
+bash scripts/auto_install_android.sh --plan
+```
+
+`--apply` instala paquetes Termux y abre les páxines de tienda. Les apps
+requieren confirmación manual.
+
+## 5. Perfil
+
+Perfil Android TV: munchos apps de móvil nun tienen versión pa TV; el plan propón alternatives y rique confirmación en pantalla. Evidencia: mDNS mt5887.local + servicio _philipstv_rpc._tcp (6_50PUS7855/12) en el puerto 1925.
