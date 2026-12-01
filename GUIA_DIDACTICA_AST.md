@@ -42,3 +42,11 @@ requieren confirmación manual.
 ## 5. Perfil
 
 Perfil Android TV: munchos apps de móvil nun tienen versión pa TV; el plan propón alternatives y rique confirmación en pantalla. Evidencia: mDNS mt5887.local + servicio _philipstv_rpc._tcp (6_50PUS7855/12) en el puerto 1925.
+
+
+## Apéndiz: versión de Windows (.NET)
+
+1. Instala’l SDK de .NET 10 y abre PowerShell en `dotnet/MirrorNet`.
+2. Compila con `dotnet publish -c Release -r win-x64 --self-contained false`.
+3. Define `GITLAB_TOKEN` o `GH_TOKEN` y executa `MirrorNet.exe --to=gitlab` o `--to=github`.
+4. El programa comprueba cada códigu de salida de `git` y avisa si da fallu daqué.
